@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>ads</title>
+<script>
+(async()=>{
+ const names=['CR-OPG-01_la-clave','CR-OPG-02_que-incluye','CR-OPG-03_tres-idiomas','CR-OPG-04_las-23','CR-OPG-05_precio-noche'].flatMap(n=>[n+'_4x5.jpg',n+'_9x16.jpg']);
+ const files=await Promise.all(names.map(async n=>({name:n,buf:await (await fetch(n)).arrayBuffer()})));
+ if(window.opener){window.opener.postMessage({opg:files},'https://adsmanager.facebook.com',files.map(f=>f.buf));document.body.textContent='enviado';}
+})();
+</script>
