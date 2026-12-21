@@ -5,6 +5,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Anfitrión listo landing</title>
 <meta name="description" content="Guía de bienvenida en español, portugués e inglés, 15 mensajes listos, planilla de tarifas por temporada y checklist de limpieza. USD 12, pago único.">
+<meta property="og:title" content="Anfitrión listo · Kit para alquiler temporario">
+<meta property="og:description" content="Guía de bienvenida en 3 idiomas, 15 mensajes listos, planilla de tarifas y checklist de limpieza. USD 12, pago único.">
+<meta property="og:image" content="https://spagency-studio.github.io/anfitrion-listo/img/llegada-horizontal.jpg">
+<meta property="og:url" content="https://spagency-studio.github.io/anfitrion-listo/">
+<meta property="og:type" content="website">
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1166280795788019');
+fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'Anfitrión listo',content_ids:['anfitrion-listo'],content_type:'product',value:12,currency:'USD'});
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1166280795788019&ev=PageView&noscript=1"></noscript>
 <link rel="icon" href="img/icono.png">
 <style>
 @font-face{font-family:'Manrope';font-weight:700;font-display:swap;src:url(fonts/Manrope-700.ttf) format('truetype')}@font-face{font-family:'Manrope';font-weight:800;font-display:swap;src:url(fonts/Manrope-800.ttf) format('truetype')}@font-face{font-family:'Source Sans 3';font-weight:400;font-display:swap;src:url(fonts/SourceSans3-400.ttf) format('truetype')}@font-face{font-family:'Source Sans 3';font-weight:600;font-display:swap;src:url(fonts/SourceSans3-600.ttf) format('truetype')}
@@ -230,6 +246,8 @@ let start='';
 try{start=localStorage.getItem('al-lang')||''}catch(x){}
 if(!start){const n=(navigator.language||'es').slice(0,2);start=n==='pt'?'pt':n==='en'?'en':'es'}
 if(start!=='es')setLang(start);
+document.querySelectorAll('a[href^="https://pay.hotmart.com"]').forEach(a=>a.addEventListener('click',()=>{try{fbq('track','InitiateCheckout',{content_ids:['anfitrion-listo'],content_type:'product',value:12,currency:'USD'})}catch(x){}}));
+(()=>{const q=new URLSearchParams(location.search);const keep=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].filter(k=>q.get(k));if(!keep.length)return;document.querySelectorAll('a[href^="https://pay.hotmart.com"]').forEach(a=>{const u=new URL(a.href);keep.forEach(k=>u.searchParams.set(k,q.get(k)));const src=[q.get('utm_source'),q.get('utm_campaign'),q.get('utm_content')].filter(Boolean).join('_');if(src)u.searchParams.set('src',src.slice(0,60));a.href=u.toString();});})();
 const st=document.getElementById('sticky'),hero=document.getElementById('cta-hero'),buy=document.getElementById('comprar');
 if('IntersectionObserver' in window){let h=true,b=false;const u=()=>st.classList.toggle('show',!h&&!b);
  new IntersectionObserver(e=>{h=e[0].isIntersecting;u()}).observe(hero);
